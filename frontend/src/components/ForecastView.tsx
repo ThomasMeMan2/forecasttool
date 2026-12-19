@@ -103,7 +103,7 @@ export default function ForecastView({
               <p className="text-sm text-gray-600 mb-1">
                 Horizon: {forecast.forecast_horizon} periods
               </p>
-              {forecast.confidence_score !== null && (
+              {forecast.confidence_score !== null && forecast.confidence_score !== undefined && (
                 <p className="text-sm text-gray-600">
                   Confidence: {forecast.confidence_score.toFixed(0)}/100
                 </p>
@@ -154,7 +154,7 @@ export default function ForecastView({
                   {selectedForecast.confidence_score?.toFixed(0) || 'N/A'}/100
                 </p>
               </div>
-              {selectedForecast.mape !== null && (
+              {selectedForecast.mape !== null && selectedForecast.mape !== undefined && (
                 <div>
                   <p className="text-sm text-gray-600 mb-1">MAPE</p>
                   <p className="font-medium text-gray-900">

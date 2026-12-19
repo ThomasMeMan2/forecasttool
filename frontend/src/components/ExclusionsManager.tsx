@@ -33,7 +33,7 @@ export default function ExclusionsManager({
   }, [projectId, showInactive]);
 
   const loadExclusions = async () => {
-    try:
+    try {
       setLoading(true);
       const data = await api.getExclusions(projectId, undefined, !showInactive);
       setExclusions(data);

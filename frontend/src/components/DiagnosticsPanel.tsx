@@ -122,13 +122,16 @@ export default function DiagnosticsPanel({
 
   // Prepare decomposition data
   const hasDecomposition = !('error' in diag.decomposition);
-  const decompositionData = hasDecomposition
-    ? diag.decomposition.timestamps.map((ts, idx) => ({
-        timestamp: new Date(ts).toLocaleDateString(),
-        trend: diag.decomposition.trend[idx],
-        seasonal: diag.decomposition.seasonal[idx],
-        residual: diag.decomposition.residual[idx],
-      }))
+  const decompositionData = hasDecomposition && 'timestamps' in diag.decomposition
+    ? (diag.decomposition as { trend: number[]; seasonal: number[]; residual: number[]; timestamps: string[]; period: number; model: string }).timestamps.map((ts, idx) => {
+        const decomp = diag.decomposition as { trend: number[]; seasonal: number[]; residual: number[]; timestamps: string[]; period: number; model: string };
+        return {
+          timestamp: new Date(ts).toLocaleDateString(),
+          trend: decomp.trend[idx],
+          seasonal: decomp.seasonal[idx],
+          residual: decomp.residual[idx],
+        };
+      })
     : [];
 
   return (
@@ -303,7 +306,7 @@ export default function DiagnosticsPanel({
             <>
               <h4 className="font-medium text-gray-900 mb-2">Seasonal Decomposition</h4>
               <p className="text-sm text-gray-600 mb-4">
-                Model: {diag.decomposition.model} | Period: {diag.decomposition.period}
+                Model: {(diag.decomposition as any).model} | Period: {(diag.decomposition as any).period}
               </p>
 
               <div className="space-y-6">
@@ -353,7 +356,7 @@ export default function DiagnosticsPanel({
           ) : (
             <div className="text-center py-8">
               <XCircle size={48} className="text-amber-500 mx-auto mb-3" />
-              <p className="text-gray-600">{diag.decomposition.error}</p>
+              <p className="text-gray-600">{(diag.decomposition as any).error}</p>
             </div>
           )}
         </div>
